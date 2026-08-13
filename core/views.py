@@ -113,43 +113,8 @@ class RetseptListCreateAPIView(ListCreateAPIView):
         serializer.save(egasi=self.request.user)
 
 
-@extend_schema_view(
-    get=extend_schema(
-        summary="Retseptlarni olish",
-        description="Retsept olish uchun api",
-        tags=["Retseptlar"],
-        parameters=[
-            OpenApiParameter(
-                name="qiyinlik_darajasi",
-                description="Qiyinlik darajasi boyicha filterlash",
-                required=False,
-                type=OpenApiTypes.STR,
-            ),
-            OpenApiParameter(
-                name="maksimal_vaqt",
-                description="Maksimal vaqt boyicha filterlash",
-                required=False,
-                type=OpenApiTypes.INT,
-            ),
-        ],
-    ),
-    put=extend_schema(
-        summary="Retsept yangilash",
-        description="Retsept yangilash uchun api",
-        tags=["Retseptlar"],
-        examples=[
-            OpenApiExample(
-                "Success case",
-                description="Retseptni muvaffaqiatli qoshish uchun body sample",
-                value={
-                    "sarlavha": "Ret",
-                    "masalliqlar": "dsa;lfkj",
-                    "pishirish_vaqti": 15,
-                    "qiyinlik_darajasi": "oson",
-                },
-            )
-        ],
-    ),
+@extend_schema(
+    tags=['Retseptlar']
 )
 class RetseptRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
     queryset = Retsept.objects.all()
